@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+
+export async function getStaticPaths() {
+  const todos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+  return todos.map((p, i) => ({ params: { slug: p.id }, props: { p, prev: todos[i - 1], next: todos[i + 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+<Base titulo={d.titulo} descricao={d.resumo}>
+  <div class="wrap">
+    <header class="page-head">
+      <a class="back" href="/projetos/"><span aria-hidden="true">←</span>Todos os projetos</a>
+      <h1>{d.titulo}</h1>
+      <p class="lede">{d.resumo}</p>
+    </header>
+    <div class="case-cover" style={`--c: var(--${d.cor})`}><Cover capa={d.capa} /></div>
+    <dl class="facts">
+      <div><dt>papel</dt><dd>{d.papel}</dd></div>
+      <div><dt>equipe</dt><dd>{d.equipe}</dd></div>
+      <div><dt>período</dt><dd>{d.periodo}</dd></div>
+      <div><dt>status</dt><dd>{d.status}</dd></div>
+    </dl>
+    <ul class="chips" style="margin-top:1.2rem">{d.stack.map((s) => <li class="chip solid">{s}</li>)}</ul>
+    {d.links.length > 0 && <div class="case-links">{d.links.map((l) => <a class="btn" href={l.url}>{l.rotulo}</a>)}</div>}
+    <section class="block"><div class="case" id="caso" style={`--c: var(--${d.cor})`}><Content /></div></section>
+    <nav class="pager" aria-label="Outros projetos">
+      {prev ? <a class="pager-link prev" style={`--c: var(--${prev.data.cor})`} href={`/projetos/${prev.id}/`}><small>anterior</small><b><span class="arr">←</span> {prev.data.titulo}</b></a> : <span></span>}
+      {next ? <a class="pager-link next" style={`--c: var(--${next.data.cor})`} href={`/projetos/${next.id}/`}><small>próximo</small><b>{next.data.titulo} <span class="arr">→</span></b></a> : <span></span>}
+    </nav>
+  </div>
+  <script is:inline>
+    (function () {
+      var c = document.getElementById('caso'); if (!c) return;
+      var out = document.createDocumentFragment(), sec = null;
+      Array.prototype.slice.call(c.childNodes).forEach(function (n) {
+        if (n.nodeName === 'H2') { sec = document.createElement('section'); sec.className = 'case-sec'; out.appendChild(sec); }
+        if (sec) sec.appendChild(n); else out.appendChild(n);
+      });
+      c.appendChild(out);
+    })();
+  </script>
+</Base>

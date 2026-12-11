@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { experiencia, cursos, links, curriculoPdf } from '../data/links';
+---
+<Base titulo="Currículo" descricao="Currículo de Otávio Monteiro, desenvolvedor backend e full stack.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Otávio Monteiro</h1>
+      <p class="lede">Desenvolvedor backend e full stack, com mais de um ano de experiência (PJ). LASSu, Escola Politécnica da USP, e Fatec Cotia.</p>
+      <p style="margin-top:1.4rem"><a class="btn" href={curriculoPdf} download>baixar PDF</a> <button class="btn alt" onclick="print()">imprimir</button></p>
+    </header>
+    <div class="cols2">
+      <div class="panel"><h3>Experiência e formação</h3>{experiencia.map((e) => <p><strong>{e.onde}</strong>, {e.papel}<br /><span class="muted">{e.periodo}. {e.texto}</span></p>)}</div>
+      <div class="panel"><h3>Stack</h3><p>TypeScript, NestJS, Fastify, Prisma, TypeORM, Zod, BullMQ, Redis, OpenTelemetry, React, Next. Também C#/ASP.NET, Python, React Native e Unity.</p>
+        <h3 style="margin-top:1.4rem">Bancos de dados</h3>
+        <p>PostgreSQL, MySQL e MongoDB, além de Power BI para análise de dados.</p>
+        <h3 style="margin-top:1.4rem">Contato</h3>
+        <p><a href={links.github}>{links.github.replace('https://', '')}</a></p>
+        {links.linkedin && <p><a href={links.linkedin}>{decodeURIComponent(links.linkedin.replace('https://www.', ''))}</a></p>}
+        {links.email && <p><a href={`mailto:${links.email}`}>{links.email}</a></p>}</div>
+    </div>
+    <div class="cols2" style="margin-top:1.5rem">
+      <div class="panel"><h3>Cursos complementares</h3>{cursos.map((c) => <p><strong>{c.nome}</strong>, {c.onde}<br /><span class="muted">{c.periodo}</span></p>)}</div>
+      <div class="panel"><h3>Como trabalho</h3><p>Git e GitHub no dia a dia, Scrum e Kanban em equipe, gestão de serviços de TI (ITIL v4) e Office 365. Gosto de dividir tarefas, trabalhar em equipe e aprender o que o projeto pedir.</p></div>
+    </div>
+  </div>
+</Base>

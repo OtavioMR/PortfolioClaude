@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { experiencia } from '../data/links';
+const cores = ['sky', 'yellow', 'mint'];
+---
+<Base titulo="Sobre" descricao="Trajetória, formação e como o Otávio trabalha.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Python, Java, C# e agora TypeScript.</h1>
+      <p class="lede">Comecei no Técnico em Informática, em 2022, e no TCC fiz o HobbiesHub em C# com ASP.NET. Hoje trabalho com NestJS, Fastify, React e Next, e no LASSu, desde 2025, entraram Docker, WordPress e Unity. Curso Desenvolvimento de Software Multiplataforma na Fatec Cotia.</p>
+    </header>
+    <ul class="steps" style="margin-top:2rem">
+      {experiencia.map((e, i) => (
+        <li class="step" style={`--c: var(--${cores[i % 3]})`}><span class="mono">{e.periodo}</span><h3>{e.onde}</h3><p>{e.texto}</p></li>
+      ))}
+    </ul>
+    <section class="block">
+      <div class="panel"><h3>Como são os estudos de caso</h3><p>Cada projeto traz o contexto, o que foi construído e as decisões técnicas por trás das escolhas. É disso que são feitos os estudos de caso deste site.</p></div>
+    </section>
+  </div>
+</Base>

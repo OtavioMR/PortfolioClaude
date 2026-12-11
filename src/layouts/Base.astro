@@ -1,0 +1,129 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { links } from '../data/links';
+
+interface Props { titulo?: string; descricao?: string; }
+const { titulo, descricao = 'Otávio Monteiro, desenvolvedor backend em TypeScript. APIs, autenticação, filas e documentação.' } = Astro.props;
+const full = titulo ? `${titulo} · Otávio Monteiro` : 'Otávio Monteiro, desenvolvedor backend';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projetos/', t: 'projetos' },
+  { href: '/sobre/', t: 'sobre' },
+  { href: '/agora/', t: 'agora' },
+  { href: '/cv/', t: 'cv' },
+];
+const build = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('tema');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+      // Ao recarregar, volta sempre ao topo (sem restaurar a rolagem do navegador)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      function topo() { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+      topo();
+      addEventListener('DOMContentLoaded', topo);
+      addEventListener('load', topo);
+      addEventListener('pageshow', function (e) { if (e.persisted) topo(); });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/"><b aria-hidden="true">OM</b>Otávio Monteiro</a>
+        <nav class="nav" aria-label="Principal">
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.t}</a>)}
+          <button class="theme" type="button" id="tema" aria-label="Alternar tema claro e escuro">tema</button>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <h2>Vamos construir uma API juntos?</h2>
+        <div class="hero-actions">
+          <a class="btn" href={links.github}>github</a>
+          {links.linkedin && <a class="btn alt" href={links.linkedin}>linkedin</a>}
+          {links.email && <a class="btn alt" href={`mailto:${links.email}`}>{links.email}</a>}
+          <a class="btn alt" href="/cv/">currículo</a>
+        </div>
+        <div class="small mono">
+          <span>Atualizado em {build}.</span>
+          <span>Feito com Astro, <a href="https://github.com/OtavioMR">código no GitHub</a>.</span>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      // Rolagem suave com easing para links de âncora (#secao)
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var raf;
+        function ir(alvo) {
+          var offset = (document.querySelector('.site-head') || { offsetHeight: 0 }).offsetHeight + 12;
+          rolar(Math.max(0, alvo.getBoundingClientRect().top + window.scrollY - offset));
+        }
+        function rolar(fim) {
+          var ini = window.scrollY;
+          var dur = Math.min(1100, Math.max(500, Math.abs(fim - ini) * 0.6));
+          var t0 = performance.now();
+          cancelAnimationFrame(raf);
+          function passo(t) {
+            var p = Math.min(1, (t - t0) / dur);
+            var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; // easeInOutQuad (arranque menos "preso" que o cúbico)
+            // 'instant' é necessário: o CSS tem scroll-behavior: smooth, e sem isso cada quadro
+            // reiniciaria uma rolagem suave do navegador, causando a "travadinha"
+            window.scrollTo({ top: ini + (fim - ini) * e, left: 0, behavior: 'instant' });
+            if (p < 1) raf = requestAnimationFrame(passo);
+          }
+          raf = requestAnimationFrame(passo);
+        }
+        document.addEventListener('click', function (ev) {
+          // Clique no nome/logo estando na home: sobe suave até o topo, sem recarregar
+          var b = ev.target.closest && ev.target.closest('a.brand');
+          if (b && !ev.defaultPrevented && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && location.pathname === '/') {
+            ev.preventDefault();
+            if (location.hash) history.pushState(null, '', location.pathname);
+            rolar(0);
+            return;
+          }
+          var a = ev.target.closest && ev.target.closest('a[href*="#"]');
+          if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+          var u = new URL(a.href, location.href);
+          if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+          var alvo = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+          if (!alvo) return;
+          ev.preventDefault();
+          history.pushState(null, '', u.hash);
+          ir(alvo);
+        });
+        ['wheel', 'touchstart', 'keydown'].forEach(function (n) {
+          addEventListener(n, function () { cancelAnimationFrame(raf); }, { passive: true });
+        });
+      })();
+      document.getElementById('tema').addEventListener('click', function () {
+        var n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = n;
+        localStorage.setItem('tema', n);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { agora } from '../data/links';
+const data = new Date(agora.atualizado + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titulo="Agora" descricao="O que o Otávio está fazendo neste momento.">
+  <div class="wrap">
+    <header class="page-head"><h1>O que estou fazendo agora.</h1><p class="lede mono">atualizado em {data}</p></header>
+    <div class="now" style="grid-template-columns:1fr">
+      <ul>{agora.itens.map((i) => <li>{i}</li>)}</ul>
+      <p class="mono" style="margin:0">Edito esta página à mão em src/data/links.ts.</p>
+    </div>
+  </div>
+</Base>

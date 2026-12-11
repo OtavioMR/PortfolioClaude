@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { experiencia, agora } from '../data/links';
+
+const todos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const destaque = todos.filter((p) => p.data.destaque).slice(0, 4);
+const cores = ['sky', 'yellow', 'mint'];
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="sticker">trabalhando no LASSu, Poli USP</span>
+          <h1>Backend que se explica sozinho.</h1>
+          <p class="lede">Sou o Otávio. Construo APIs em TypeScript, com autenticação, filas e documentação, e escrevo por que decidi cada coisa.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/projetos/">ver projetos</a>
+            <a class="btn alt" href="/cv/">currículo</a>
+          </div>
+        </div>
+        <div class="term" aria-label="Resposta de uma API descrevendo o Otávio">
+          <div class="term-bar"><i></i><i></i><i></i><span>GET /otavio</span></div>
+<pre><span class="ln" style="--i:0"><span class="c">200 OK</span></span><span class="ln" style="--i:1">&#123;</span><span class="ln" style="--i:2">  <span class="k">"nome"</span>: <span class="s">"Otávio Monteiro"</span>,</span><span class="ln" style="--i:3">  <span class="k">"foco"</span>: <span class="s">"backend em TypeScript"</span>,</span><span class="ln" style="--i:4">  <span class="k">"stack"</span>: [<span class="s">"NestJS"</span>, <span class="s">"Fastify"</span>,</span><span class="ln" style="--i:5">            <span class="s">"Prisma"</span>, <span class="s">"BullMQ"</span>],</span><span class="ln" style="--i:6">  <span class="k">"_links"</span>: &#123;</span><span class="ln" style="--i:7">    <span class="m">"projetos"</span>: <a href="/projetos/">"/projetos"</a>,</span><span class="ln" style="--i:8">    <span class="m">"curriculo"</span>: <a href="/cv/">"/cv"</a>,</span><span class="ln" style="--i:9">    <span class="m">"github"</span>: <a href="https://github.com/OtavioMR">"OtavioMR"</a></span><span class="ln" style="--i:10">  &#125;</span><span class="ln" style="--i:11">&#125;<span class="cur"></span></span></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <ul><li>JWT + 2FA</li><li>filas com BullMQ</li><li>HATEOAS</li><li>OpenTelemetry</li><li>testes de verdade</li></ul>
+  </div>
+
+  <div class="wrap">
+    <section class="block" id="projetos">
+      <div class="block-head">
+        <h2>Projetos</h2>
+        <p>Cada um tem um estudo de caso: o problema, o que construí e por que escolhi assim.</p>
+      </div>
+      <ul class="cards">
+        {destaque.map((p) => <ProjectCard slug={p.id} titulo={p.data.titulo} resumo={p.data.resumo} stack={p.data.stack} status={p.data.status} tipo={p.data.tipo} cor={p.data.cor} capa={p.data.capa} />)}
+      </ul>
+      <p style="margin-top:1.5rem"><a class="btn alt" href="/projetos/">todos os {todos.length} projetos <span class="arr r" aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Trajetória</h2><p>De Python no técnico a NestJS e Unity no laboratório.</p></div>
+      <ul class="steps">
+        {experiencia.map((e, i) => (
+          <li class="step" style={`--c: var(--${cores[i % 3]})`}>
+            <span class="mono">{e.periodo}</span>
+            <h3>{e.onde}</h3>
+            <p>{e.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="now">
+        <div>
+          <h2>O que estou fazendo agora</h2>
+          <p class="mono live" style="margin-top:.8rem">atualizado em {agora.atualizado}</p>
+        </div>
+        <div>
+          <ul>{agora.itens.map((i) => <li>{i}</li>)}</ul>
+          <a class="btn" href="/agora/">ver a página completa <span class="arr r" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

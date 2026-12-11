@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const todos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const tipos = ['backend', 'fullstack', 'mobile', 'jogos', 'academico'].filter((t) => todos.some((p) => p.data.tipo === t));
+---
+<Base titulo="Projetos" descricao="Estudos de caso de APIs, apps e sistemas que o Otávio construiu.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Projetos</h1>
+      <p class="lede">O que construí, por que escolhi assim e o que faria diferente. O resto do histórico está no <a href="https://github.com/OtavioMR?tab=repositories">GitHub</a>.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filtrar por tipo">
+      <button type="button" data-f="todos" aria-pressed="true">todos</button>
+      {tipos.map((t) => <button type="button" data-f={t} aria-pressed="false">{t}</button>)}
+    </div>
+    <ul class="cards" id="lista">
+      {todos.map((p) => <ProjectCard slug={p.id} titulo={p.data.titulo} resumo={p.data.resumo} stack={p.data.stack} status={p.data.status} tipo={p.data.tipo} cor={p.data.cor} capa={p.data.capa} />)}
+    </ul>
+  </div>
+  <script is:inline>
+    var btns = document.querySelectorAll('.filters button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        document.querySelectorAll('#lista > li').forEach(function (li) {
+          li.hidden = b.dataset.f !== 'todos' && li.dataset.tipo !== b.dataset.f;
+        });
+      });
+    });
+  </script>
+</Base>

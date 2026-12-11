@@ -1,0 +1,18 @@
+---
+import Cover from './Cover.astro';
+interface Props { slug: string; titulo: string; resumo: string; stack: string[]; status: string; tipo: string; cor: string; capa: any; }
+const { slug, titulo, resumo, stack, status, tipo, cor, capa } = Astro.props;
+---
+<li data-tipo={tipo}>
+  <a class="card" href={`/projetos/${slug}/`}>
+    <div class="cover" style={`--c: var(--${cor})`}>
+      <Cover capa={capa} />
+      <span class="sticker">{status}</span>
+    </div>
+    <div class="card-body">
+      <h3>{titulo}</h3>
+      <p>{resumo}</p>
+      <ul class="chips">{stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}</ul>
+    </div>
+  </a>
+</li>
