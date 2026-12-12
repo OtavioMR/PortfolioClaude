@@ -9,9 +9,11 @@
   --line: #131210;
   --paper: #fffdf7;
   --shadow: 4px 4px 0 var(--ink);
-  --display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
-  --serif: 'Newsreader Variable', Georgia, serif;
-  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  /* Só fontes que já vêm instaladas nos aparelhos (nada para baixar = sem pulo de layout),
+     escolhidas para lembrar Bricolage Grotesque / Newsreader / JetBrains Mono em cada sistema */
+  --display: Bahnschrift, 'Avenir Next', Avenir, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif; /* Windows: DIN moderna · Apple: Avenir */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif; /* Apple: Iowan · Windows/Mac: Palatino */
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Roboto Mono', 'Courier New', monospace;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -39,7 +41,7 @@ a { color: inherit; }
 .muted { color: var(--muted); }
 [hidden] { display: none !important; }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance; font-variation-settings: 'wdth' 100; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.4rem, 6.2vw, 4.4rem); }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
 h3 { font-size: 1.25rem; letter-spacing: -.02em; }
