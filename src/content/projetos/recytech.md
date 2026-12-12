@@ -20,11 +20,11 @@ links:
 ---
 ## Contexto
 
-Projeto Integrador da Fatec, em grupo, para apoiar a coleta sustentável e o trabalho de catadores e cooperativas: registrar coletas, padronizar informações e dar mais eficiência à operação. O requisito era usar bancos de tipos diferentes, então dividimos o domínio em duas APIs.
+RecyTech, Sistema de Gestão e Coleta Inteligente, é o Projeto Integrador da Fatec. Uma plataforma para apoiar a coleta sustentável e o trabalho de catadores e cooperativas: facilitar o registro de coletas, padronizar informações e aumentar a eficiência operacional, contribuindo com iniciativas de reciclagem e responsabilidade ambiental. O requisito era usar bancos de tipos diferentes, então dividimos o domínio em duas APIs.
 
 ## O que construí
 
-Fiquei principalmente com o backend: da modelagem inicial às funcionalidades principais. Duas APIs em NestJS, uma relacional (TypeORM e PostgreSQL, documentada em Swagger) e uma documental com MongoDB (Mongoose). Cadastro, autenticação com JWT, gerenciamento de usuários, pedidos de coleta e tipos de material reciclável. No frontend em React, dei apoio, e os pontos de coleta aparecem num mapa feito com Leaflet.
+Atuei da modelagem inicial até as funcionalidades principais, principalmente no backend. Defini a arquitetura, modelei as entidades, implementei as regras de negócio e criei rotinas que garantem consistência e confiabilidade dos dados. Desenvolvi fluxos de cadastro, autenticação, gerenciamento de usuários, estruturação de pedidos de coleta e organização dos tipos de materiais recicláveis. São duas APIs em NestJS, uma relacional (PostgreSQL) e uma documental (MongoDB). No frontend em React, dei apoio, e os pontos de coleta aparecem num mapa feito com Leaflet.
 
 ## Decisões
 

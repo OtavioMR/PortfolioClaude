@@ -1,27 +1,170 @@
 ---
 import Base from '../layouts/Base.astro';
 import { experiencia, cursos, links, curriculoPdf } from '../data/links';
+
+const cores = ['var(--mint)', 'var(--sky)', 'var(--pink)'];
+const stack = [
+  { titulo: 'Linguagens', cor: 'var(--yellow)', itens: ['C#', 'TypeScript', 'JavaScript', 'Python', 'HTML/CSS'], destaque: ['C#', 'TypeScript'] },
+  { titulo: 'Frameworks e runtime', cor: 'var(--sky)', itens: ['Node.js', 'React', 'ASP.NET'], destaque: ['Node.js'] },
+  { titulo: 'Dados', cor: 'var(--mint)', itens: ['SQL', 'NoSQL', 'Firebase', 'Power BI'], destaque: [] },
+  { titulo: 'Método e ferramentas', cor: 'var(--pink)', itens: ['Git/GitHub', 'Scrum', 'Kanban', 'ITIL v4', 'Office 365'], destaque: [] },
+];
+const numeros = [
+  { n: '+1', t: 'ano de experiência profissional' },
+  { n: '3', t: 'sistemas completos entregues' },
+  { n: 'Full stack', t: 'C#, TypeScript e Node.js' },
+];
 ---
-<Base titulo="Currículo" descricao="Currículo de Otávio Monteiro, desenvolvedor backend e full stack.">
-  <div class="wrap">
-    <header class="page-head">
-      <h1>Otávio Monteiro</h1>
-      <p class="lede">Desenvolvedor backend e full stack, com mais de um ano de experiência (PJ). LASSu, Escola Politécnica da USP, e Fatec Cotia.</p>
-      <p style="margin-top:1.4rem"><a class="btn" href={curriculoPdf} download>baixar PDF</a> <button class="btn alt" onclick="print()">imprimir</button></p>
+<Base titulo="Currículo" descricao="Currículo de Otávio Monteiro, desenvolvedor full stack.">
+  <div class="wrap cv">
+    <header class="cv-hero">
+      <div>
+        <span class="sticker">aberto a oportunidades</span>
+        <h1>Otávio Monteiro</h1>
+        <p class="cv-role">Desenvolvedor full stack</p>
+        <p class="lede">Construo sistemas completos, do planejamento à entrega, com foco em soluções escaláveis e bem estruturadas. Estudante da Fatec Cotia.</p>
+        <p class="cv-actions">
+          <a class="btn" href={curriculoPdf} download>baixar PDF <span class="arr r">↓</span></a>
+          <button class="btn alt" id="imprimir-cv" type="button" data-pdf={curriculoPdf}>imprimir</button>
+        </p>
+      </div>
+      <aside class="cv-contact" aria-label="Contato">
+        <h2>Contato</h2>
+        <ul>
+          <li><span class="mono muted">github</span><a href={links.github}>{links.github.replace('https://', '')}</a></li>
+          {links.linkedin && <li><span class="mono muted">linkedin</span><a href={links.linkedin}>{decodeURIComponent(links.linkedin.replace('https://www.', ''))}</a></li>}
+          {links.email && <li><span class="mono muted">e-mail</span><a href={`mailto:${links.email}`}>{links.email}</a></li>}
+        </ul>
+      </aside>
     </header>
-    <div class="cols2">
-      <div class="panel"><h3>Experiência e formação</h3>{experiencia.map((e) => <p><strong>{e.onde}</strong>, {e.papel}<br /><span class="muted">{e.periodo}. {e.texto}</span></p>)}</div>
-      <div class="panel"><h3>Stack</h3><p>TypeScript, NestJS, Fastify, Prisma, TypeORM, Zod, BullMQ, Redis, OpenTelemetry, React, Next. Também C#/ASP.NET, Python, React Native e Unity.</p>
-        <h3 style="margin-top:1.4rem">Bancos de dados</h3>
-        <p>PostgreSQL, MySQL e MongoDB, além de Power BI para análise de dados.</p>
-        <h3 style="margin-top:1.4rem">Contato</h3>
-        <p><a href={links.github}>{links.github.replace('https://', '')}</a></p>
-        {links.linkedin && <p><a href={links.linkedin}>{decodeURIComponent(links.linkedin.replace('https://www.', ''))}</a></p>}
-        {links.email && <p><a href={`mailto:${links.email}`}>{links.email}</a></p>}</div>
-    </div>
-    <div class="cols2" style="margin-top:1.5rem">
-      <div class="panel"><h3>Cursos complementares</h3>{cursos.map((c) => <p><strong>{c.nome}</strong>, {c.onde}<br /><span class="muted">{c.periodo}</span></p>)}</div>
-      <div class="panel"><h3>Como trabalho</h3><p>Git e GitHub no dia a dia, Scrum e Kanban em equipe, gestão de serviços de TI (ITIL v4) e Office 365. Gosto de dividir tarefas, trabalhar em equipe e aprender o que o projeto pedir.</p></div>
+
+    <ul class="cv-nums">
+      {numeros.map((x, i) => <li style={`--c:${['var(--yellow)', 'var(--mint)', 'var(--sky)'][i]}`}><b>{x.n}</b><span>{x.t}</span></li>)}
+    </ul>
+
+    <section class="cv-sec">
+      <h2 class="cv-h"><span>01</span> Experiência e formação</h2>
+      <ol class="cv-time">
+        {experiencia.map((e, i) => (
+          <li style={`--c:${cores[i % cores.length]}`}>
+            <span class="cv-dot" aria-hidden="true"></span>
+            <article class="cv-item">
+              <span class="chip solid">{e.periodo}</span>
+              <h3>{e.onde}</h3>
+              <p class="cv-papel">{e.papel}</p>
+              <p class="muted">{e.texto}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2 class="cv-h"><span>02</span> Stack</h2>
+      <div class="cv-stack">
+        {stack.map((g) => (
+          <div class="cv-group" style={`--c:${g.cor}`}>
+            <h3>{g.titulo}</h3>
+            <ul class="chips">
+              {g.itens.map((t) => <li class={`chip${g.destaque.includes(t) ? ' hot' : ''}`}>{t}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="cols2 cv-sec">
+      <section>
+        <h2 class="cv-h"><span>03</span> Cursos</h2>
+        <ul class="cv-courses">
+          {cursos.map((c) => <li><b>{c.nome}</b><span>{c.onde}</span><span class="mono muted">{c.periodo}</span></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="cv-h"><span>04</span> Como trabalho</h2>
+        <div class="panel cv-how">
+          <ul class="cv-traits">
+            <li>Trabalho em equipe e divisão de tarefas</li>
+            <li>Ética e aprendizado contínuo</li>
+            <li>Lógica de programação</li>
+            <li>Metodologias ágeis (Scrum e Kanban)</li>
+          </ul>
+        </div>
+      </section>
     </div>
   </div>
+
+  <script is:inline>
+    // Imprime o PDF do currículo (e não o HTML desta página).
+    document.getElementById('imprimir-cv').addEventListener('click', function (e) {
+      var url = e.currentTarget.dataset.pdf;
+      var f = document.createElement('iframe');
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.src = url;
+      f.onload = function () {
+        try { f.contentWindow.focus(); f.contentWindow.print(); }
+        catch (err) { window.open(url, '_blank'); }
+      };
+      document.body.appendChild(f);
+    });
+  </script>
 </Base>
+
+<style>
+  .cv-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding: 2rem 0 1.5rem; }
+  .cv-hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+  .cv-role { font-family: var(--display); font-weight: 700; font-size: 1.35rem; margin: .5rem 0 1rem; color: var(--blue); letter-spacing: -.02em; }
+  .cv-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.4rem 0 0; }
+  .cv-contact { background: var(--yellow); color: #131210; border: 3px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow); padding: 1.4rem 1.5rem; transform: rotate(1.2deg); }
+  .cv-contact h2 { font-size: 1.3rem; margin-bottom: .8rem; }
+  .cv-contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .cv-contact li { display: grid; gap: .1rem; min-width: 0; }
+  .cv-contact .muted { color: #4a4636; }
+  .cv-contact a { font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  .cv-contact a:hover { background: #131210; color: var(--yellow); }
+
+  .cv-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .cv-nums li { background: var(--c); color: #131210; border: 3px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow); padding: 1rem 1.2rem; display: grid; gap: .1rem; }
+  .cv-nums b { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -.03em; line-height: 1; }
+  .cv-nums span { font-family: var(--mono); font-size: .72rem; }
+
+  .cv-sec { margin-top: 3rem; }
+  .cv-h { display: flex; align-items: center; gap: .8rem; font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.4rem; }
+  .cv-h span { display: grid; place-items: center; min-width: 2.4rem; height: 2.4rem; padding: 0 .4rem; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: .78rem; font-weight: 700; transform: rotate(-4deg); }
+
+  /* linha do tempo */
+  .cv-time { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; display: grid; gap: 1.4rem; }
+  .cv-time::before { content: ''; position: absolute; left: .55rem; top: .6rem; bottom: .6rem; width: 3px; background: var(--ink); border-radius: 2px; }
+  .cv-time li { position: relative; }
+  .cv-dot { position: absolute; left: -2rem; top: 1.3rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--c); border: 3px solid var(--ink); }
+  .cv-item { background: var(--card); border: 3px solid var(--ink); border-left: 10px solid var(--c); border-radius: 18px; box-shadow: var(--shadow); padding: 1.2rem 1.4rem 1.1rem; transition: transform .15s, box-shadow .15s; }
+  .cv-item:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--ink); }
+  :root[data-theme='dark'] .cv-item:hover { box-shadow: 7px 7px 0 rgba(244,239,227,.9); }
+  .cv-item h3 { font-size: 1.35rem; margin: .7rem 0 .2rem; }
+  .cv-papel { font-family: var(--display); font-weight: 700; margin: 0 0 .6rem; }
+  .cv-item p:last-child { margin: 0; font-size: .98rem; }
+
+  /* stack */
+  .cv-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  .cv-group { background: var(--card); border: 3px solid var(--ink); border-top: 10px solid var(--c); border-radius: 18px; box-shadow: var(--shadow); padding: 1rem 1.3rem 1.3rem; }
+  .cv-group h3 { font-size: 1.05rem; margin-bottom: .8rem; }
+  .cv-group .chip { font-size: .8rem; padding: .25rem .75rem; }
+  .cv-group .chip.hot { background: var(--c); color: #131210; font-weight: 700; }
+
+  /* cursos */
+  .cv-courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .cv-courses li { display: grid; gap: .15rem; background: var(--card); border: 3px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow); padding: .9rem 1.2rem; }
+  .cv-courses b { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.02em; }
+
+  /* como trabalho */
+  .cv-how { padding: 1.2rem; background: var(--lilac); color: #131210; }
+  .cv-traits { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .cv-traits li { background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: .55rem .9rem; font-weight: 600; font-size: .95rem; }
+  .cv-traits li::before { content: '✓'; display: inline-block; margin-right: .6rem; font-family: var(--mono); color: var(--blue); font-weight: 700; }
+
+  @media (max-width: 52rem) {
+    .cv-hero { grid-template-columns: 1fr; gap: 2rem; }
+    .cv-contact { transform: none; }
+    .cv-nums, .cv-stack { grid-template-columns: 1fr; }
+  }
+</style>

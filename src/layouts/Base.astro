@@ -7,8 +7,8 @@ import '../styles/global.css';
 import { links } from '../data/links';
 
 interface Props { titulo?: string; descricao?: string; }
-const { titulo, descricao = 'Otávio Monteiro, desenvolvedor backend em TypeScript. APIs, autenticação, filas e documentação.' } = Astro.props;
-const full = titulo ? `${titulo} · Otávio Monteiro` : 'Otávio Monteiro, desenvolvedor backend';
+const { titulo, descricao = 'Otávio Monteiro, desenvolvedor full stack. C#, TypeScript e Node.js, do planejamento à entrega.' } = Astro.props;
+const full = titulo ? `${titulo} · Otávio Monteiro` : 'Otávio Monteiro, desenvolvedor full stack';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/projetos/', t: 'projetos' },
@@ -59,7 +59,7 @@ const build = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'l
     <main id="main"><slot /></main>
     <footer class="site-foot">
       <div class="wrap">
-        <h2>Vamos construir uma API juntos?</h2>
+        <h2>Vamos construir algo juntos?</h2>
         <div class="hero-actions">
           <a class="btn" href={links.github}>github</a>
           {links.linkedin && <a class="btn alt" href={links.linkedin}>linkedin</a>}

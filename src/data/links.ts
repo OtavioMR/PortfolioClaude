@@ -13,26 +13,26 @@ export const experiencia = [
     onde: 'LASSu, Laboratório de Sustentabilidade da Poli USP',
     papel: 'Desenvolvedor (PJ)',
     texto:
-      'Sites em WordPress com Docker, Museu Virtual em Unity e um sistema corporativo com autenticação, controle de acesso e comunicação entre camadas, da arquitetura à entrega.',
+      'Construção de sistemas completos, do planejamento à entrega. Um sistema corporativo com autenticação, controle de acesso, fluxo de dados e comunicação entre camadas, da arquitetura e modelagem às regras de negócio e processos automatizados.',
   },
   {
     periodo: 'fev/2025, atual',
     onde: 'Fatec Cotia',
     papel: 'Tecnólogo em Desenvolvimento de Software Multiplataforma',
     texto:
-      'Aqui nasceram o RecyTech, o WorkFlow e o Chamada USP. É onde passei de C# para TypeScript no backend.',
+      'Aqui nasceu o RecyTech, o Projeto Integrador: uma plataforma de coleta sustentável para catadores e cooperativas.',
   },
   {
-    periodo: '2022 a 2024',
+    periodo: '02/2022 a 12/2024',
     onde: 'E.E. Sólon Borges dos Reis',
     papel: 'Técnico em Informática',
     texto:
-      'Python (com o curso de desenvolvimento da USP, a partir de 2023), Java para Android e HTML. O TCC foi o HobbiesHub, em C# com ASP.NET.',
+      'O TCC foi o HobbiesHub, em ASP.NET com Firebase Realtime Database: grupos por hobbies, autenticação e mensagens em tempo real.',
   },
 ];
 
 export const cursos = [
-  { nome: 'Desenvolvimento Python', onde: 'USP', periodo: '2023 a 2025' },
+  { nome: 'Desenvolvimento Python', onde: 'USP', periodo: '24/04/2023 a 24/04/2025' },
   { nome: 'Power BI', onde: 'Hashtag Treinamentos', periodo: '2024' },
 ];
 
